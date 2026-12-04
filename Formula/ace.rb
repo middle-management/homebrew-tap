@@ -8,23 +8,23 @@ class Ace < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/middle-management/ace/releases/download/v0.7.1/ace-darwin-arm64"
-      sha256 "0857542fd54838a5fad6b9d8825f4ff3b2e48ba1df786918e477902c9add59aa"
+      url "https://github.com/middle-management/ace/releases/download/v0.8.0/ace-darwin-arm64"
+      sha256 "c010fdc9030f801ecfcbae5c9935d3d7851c2bb88550170036894a2f7607fd54"
     end
     on_intel do
-      url "https://github.com/middle-management/ace/releases/download/v0.7.1/ace-darwin-amd64"
-      sha256 "49fc75046ad01bb93b56060a5a4583a83264ccc706f33191ae0a6d700177e2ca"
+      url "https://github.com/middle-management/ace/releases/download/v0.8.0/ace-darwin-amd64"
+      sha256 "ecd66506d534b3e2398dcefa85da97f1c026ca8ee0b92bf0dbce9250ecdce29f"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/middle-management/ace/releases/download/v0.7.1/ace-linux-arm64"
-      sha256 "e7a28de44fe43d788d2564d0ab668973aececfbd72471b71f78fd5e9cec6eda6"
+      url "https://github.com/middle-management/ace/releases/download/v0.8.0/ace-linux-arm64"
+      sha256 "f7bd9dbc404fbdc612c4962c1e2c1e8f5aedaab2c50934ccef74111e913b32c8"
     end
     on_intel do
-      url "https://github.com/middle-management/ace/releases/download/v0.7.1/ace-linux-amd64"
-      sha256 "51d2a92ddc9a34f8d3584253326253cc0bc5dd6e7f5cb92eb6c86298cd332a24"
+      url "https://github.com/middle-management/ace/releases/download/v0.8.0/ace-linux-amd64"
+      sha256 "49bee310d4081cc9ffae8d18bc94751f6d2bc07bb6132397716d2844070ae08c"
     end
   end
 
