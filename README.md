@@ -23,6 +23,7 @@ brew install --cask middle-management/tap/<app>
 | [`kubepose`](https://github.com/middle-management/kubepose) | Convert Compose files to Kubernetes manifests |
 | [`mmmigrate`](https://github.com/middle-management/mmmigrate) | Forward-only SQL migration tool — installs `mmmigrate-postgres`, `mmmigrate-mysql`, `mmmigrate-sqlite` side-by-side |
 | [`httproxy`](https://github.com/middle-management/httproxy) | Simple path-based HTTP reverse proxy |
+| [`patchlog`](https://github.com/middle-management/patchlog) | Patch Log server and CLI: append-only logs of JSON Patch sets — installs shell completions |
 
 ## Casks (macOS apps)
 
