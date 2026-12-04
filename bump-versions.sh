@@ -22,7 +22,11 @@ fi
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 AWK_SCRIPT="${SCRIPT_DIR}/bump-versions.awk"
 
-api_latest_tag() {
+# Sets latest_tag to the repo's latest release tag, or "" if it can't be read.
+# (A variable rather than stdout, so callers needn't use a command
+# substitution, which would turn off set -e inside the function.)
+api_latest_tag()
+{
   local repo="$1"
   local auth=()
   if [[ -n "${GITHUB_TOKEN:-}" ]]
@@ -33,10 +37,11 @@ api_latest_tag() {
   body="$(curl -sSL --fail "${auth[@]}" \
     -H "Accept: application/vnd.github+json" \
     "https://api.github.com/repos/${repo}/releases/latest" 2>/dev/null)" || body=""
-  printf '%s\n' "${body}" | awk -F'"' '/"tag_name":/ {print $4; exit}'
+  latest_tag="$(printf '%s\n' "${body}" | awk -F'"' '/"tag_name":/ {print $4; exit}')"
 }
 
-bump_one() {
+bump_one()
+{
   local formula="$1"
   echo "==> ${formula}"
 
@@ -57,10 +62,22 @@ bump_one() {
   repo="${homepage#https://github.com/}"
   repo="${repo%/}"
 
+  # Casks carry a version line; formulas write the version into their URLs
+  # (Homebrew's audit rejects a version it can read from the URL), so read
+  # it from the first release URL there.
   local current latest
   current="$(awk -F'"' '/^[[:space:]]*version "/ {print $2; exit}' "${formula}")"
-  latest="$(api_latest_tag "${repo}")"
-  latest="${latest#v}"
+  if [[ -z "${current}" ]]
+  then
+    current="$(awk -F'"' '/^[[:space:]]*url "/ {print $2; exit}' "${formula}" | sed -nE 's|.*/releases/download/v?([^/]+)/.*|\1|p')"
+  fi
+  if [[ -z "${current}" ]]
+  then
+    echo "   could not read the current version, skipping" >&2
+    return
+  fi
+  api_latest_tag "${repo}"
+  latest="${latest_tag#v}"
 
   if [[ -z "${latest}" ]]
   then
@@ -80,7 +97,14 @@ bump_one() {
   then
     sed_i=(-i '')
   fi
-  sed "${sed_i[@]}" -E 's|^([[:space:]]*version )"[^"]+"|\1"'"${latest}"'"|' "${formula}"
+  # The version line (casks), or the version wherever it appears in a URL
+  # (formulas: the release tag and often the asset name), not where it is
+  # part of a longer number.
+  local current_re="${current//./\\.}"
+  sed "${sed_i[@]}" -E \
+    -e 's|^([[:space:]]*version )"[^"]+"|\1"'"${latest}"'"|' \
+    -e '/^[[:space:]]*url "/ s/(^|[^0-9.])'"${current_re}"'([^0-9]|$)/\1'"${latest}"'\2/g' \
+    "${formula}"
 
   local tmp
   tmp="$(mktemp)"
