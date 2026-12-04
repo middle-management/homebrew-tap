@@ -33,7 +33,8 @@ else
   exit 1
 fi
 
-update_one() {
+update_one()
+{
   local formula="$1"
   echo "==> ${formula}"
 
@@ -48,7 +49,8 @@ update_one() {
   fi
 
   # update-shas.awk emits <url>\t<placeholder> for each REPLACE_ME_ sha256.
-  awk -v ver="${version}" -f "${AWK_SCRIPT}" "${formula}" "${formula}" | while IFS=$'\t' read -r url placeholder; do
+  awk -v ver="${version}" -f "${AWK_SCRIPT}" "${formula}" "${formula}" | while IFS=$'\t' read -r url placeholder
+  do
     [[ -z "${url}" || -z "${placeholder}" ]] && continue
     echo "   ${url}"
     tmp="$(mktemp)"

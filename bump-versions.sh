@@ -22,7 +22,11 @@ fi
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 AWK_SCRIPT="${SCRIPT_DIR}/bump-versions.awk"
 
-api_latest_tag() {
+# Sets latest_tag to the repo's latest release tag, or "" if it can't be read.
+# (A variable rather than stdout, so callers needn't use a command
+# substitution, which would turn off set -e inside the function.)
+api_latest_tag()
+{
   local repo="$1"
   local auth=()
   if [[ -n "${GITHUB_TOKEN:-}" ]]
@@ -33,10 +37,11 @@ api_latest_tag() {
   body="$(curl -sSL --fail "${auth[@]}" \
     -H "Accept: application/vnd.github+json" \
     "https://api.github.com/repos/${repo}/releases/latest" 2>/dev/null)" || body=""
-  printf '%s\n' "${body}" | awk -F'"' '/"tag_name":/ {print $4; exit}'
+  latest_tag="$(printf '%s\n' "${body}" | awk -F'"' '/"tag_name":/ {print $4; exit}')"
 }
 
-bump_one() {
+bump_one()
+{
   local formula="$1"
   echo "==> ${formula}"
 
@@ -59,8 +64,8 @@ bump_one() {
 
   local current latest
   current="$(awk -F'"' '/^[[:space:]]*version "/ {print $2; exit}' "${formula}")"
-  latest="$(api_latest_tag "${repo}")"
-  latest="${latest#v}"
+  api_latest_tag "${repo}"
+  latest="${latest_tag#v}"
 
   if [[ -z "${latest}" ]]
   then
