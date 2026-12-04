@@ -39,14 +39,11 @@ update_one()
   echo "==> ${formula}"
 
   # Extract all URL lines and follow them to compute SHA256.
-  # Homebrew interpolates #{version} at install time; we do the same here.
+  # Casks' URLs use #{version}, which Homebrew interpolates at install time;
+  # we do the same here. Formulas write the version into their URLs and have
+  # no version line.
   local version
-  version="$(grep -E '^[[:space:]]*version "' "${formula}" | head -1 | sed -E 's/.*"([^"]+)".*/\1/')"
-  if [[ -z "${version}" ]]
-  then
-    echo "   no version found, skipping" >&2
-    return
-  fi
+  version="$(grep -E '^[[:space:]]*version "' "${formula}" | head -1 | sed -E 's/.*"([^"]+)".*/\1/' || true)"
 
   # update-shas.awk emits <url>\t<placeholder> for each REPLACE_ME_ sha256.
   awk -v ver="${version}" -f "${AWK_SCRIPT}" "${formula}" "${formula}" | while IFS=$'\t' read -r url placeholder

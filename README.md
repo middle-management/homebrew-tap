@@ -39,7 +39,14 @@ Invoke the one that matches your database (`mmmigrate-postgres`,
 
 ### Adding or bumping a formula
 
-1. Edit the `version` line in the relevant file under `Formula/`.
+`./bump-versions.sh` does this for every formula and cask (the nightly
+`auto-update` workflow runs it). By hand:
+
+1. Formulas have no `version` line, since Homebrew's audit rejects a version
+   it can read from the URL: change the version in every `url` of the file
+   under `Formula/`, and set each `sha256` to its own placeholder,
+   `REPLACE_ME_<asset file name>`. Casks keep their `version` line and
+   `#{version}` URLs.
 2. Run the updater to recompute the sha256 for every architecture:
 
    ```sh
