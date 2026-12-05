@@ -8,23 +8,23 @@ class Patchlog < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/middle-management/patchlog/releases/download/v0.38.0/patchlog_v0.38.0_darwin_arm64.tar.gz"
-      sha256 "89f25364a6a3675b58a21d38e25d4b27c1890a08aab4fd1a4e38b38015aa168a"
+      url "https://github.com/middle-management/patchlog/releases/download/v0.39.0/patchlog_v0.39.0_darwin_arm64.tar.gz"
+      sha256 "7c57fdcb1e26ae1f13d0a7ab0b6c5394061aa1250075c3fd0f394ce5e181684b"
     end
     on_intel do
-      url "https://github.com/middle-management/patchlog/releases/download/v0.38.0/patchlog_v0.38.0_darwin_amd64.tar.gz"
-      sha256 "068246757b2c2833787608ecc306225494e883805602aedc2f89d2e27a3639f0"
+      url "https://github.com/middle-management/patchlog/releases/download/v0.39.0/patchlog_v0.39.0_darwin_amd64.tar.gz"
+      sha256 "4e4af9ff38d4d9f15379caa69ba9f14a21cbefdf2785125e6646726b820921ef"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/middle-management/patchlog/releases/download/v0.38.0/patchlog_v0.38.0_linux_arm64.tar.gz"
-      sha256 "2392d36bee3f8e52c8f0612b069770c0a8714cb22c5976c72aab0b0b7a4c9e34"
+      url "https://github.com/middle-management/patchlog/releases/download/v0.39.0/patchlog_v0.39.0_linux_arm64.tar.gz"
+      sha256 "cea275f49a7de5dd9684d76fcf279e176db599fb40823bcca19513c0364d3e69"
     end
     on_intel do
-      url "https://github.com/middle-management/patchlog/releases/download/v0.38.0/patchlog_v0.38.0_linux_amd64.tar.gz"
-      sha256 "28a88e4cb103caccdef6075d2332f45808656c2d72306464509187e1c4fa5712"
+      url "https://github.com/middle-management/patchlog/releases/download/v0.39.0/patchlog_v0.39.0_linux_amd64.tar.gz"
+      sha256 "a5b9daa2c9709e0fa582938f2dcdad27e505c542e5a9e809ecb621e8833f4b0e"
     end
   end
 
